@@ -45,7 +45,7 @@ export function printInvoice(id: string): Promise<void> {
     }, 15_000)
 
     window.addEventListener('message', onMessage)
-    frame.src = `/print/${encodeURIComponent(id)}`
+    frame.src = `${import.meta.env.BASE_URL}print/${encodeURIComponent(id)}`
     document.body.appendChild(frame)
   })
 }

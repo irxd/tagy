@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers.
+# Response headers, for static hosts that read this file.
 
 # Hashed build output never changes for a given URL.
 /assets/*

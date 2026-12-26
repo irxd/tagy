@@ -2,7 +2,7 @@
 
 A free invoice maker that runs entirely in your browser. No account, no server, no tracking: your invoices, clients and settings are stored on your device, and nothing leaves it unless you download it.
 
-**Try it at [tagy.mhirsd.com](https://tagy.mhirsd.com).**
+**Try it at [irxd.github.io/tagy](https://irxd.github.io/tagy/).**
 
 ## What it does
 
@@ -76,4 +76,4 @@ The browser tests need the browsers installed first: `npx playwright install chr
 
 ## Deploying
 
-The build is a static site in `dist/` and can go on any static host. `public/_headers` sets the caching and security headers for Cloudflare Pages, where the live site runs. The setup steps are in [`docs/deploy.md`](docs/deploy.md).
+The build is a static site in `dist/` and can go on any static host. `public/_headers` sets the caching and security headers for hosts that support it; the live site runs on GitHub Pages. The setup steps are in [`docs/deploy.md`](docs/deploy.md).

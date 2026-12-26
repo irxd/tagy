@@ -81,7 +81,7 @@ A Vite + React + TypeScript single-page app, styled with Tailwind using the `til
 | Charts | Hand-built bars (6 bars, one highlighted) | Too small to justify a chart library |
 | Offline | `vite-plugin-pwa` service worker | App opens with no network after first visit |
 | Tests | Vitest, Testing Library, Playwright, `fake-indexeddb` | Unit, component and end-to-end |
-| Hosting | Cloudflare Pages (static) | Free tier, HTTPS, SPA fallback |
+| Hosting | GitHub Pages (static) | Free tier, HTTPS, SPA fallback |
 
 **Layering**
 
@@ -289,7 +289,7 @@ Six phases, about 7 weeks (36 working days) for one developer; phase 3 is the fi
 6. **Backup, offline, polish and launch (5 days)**
    - JSON export / import with validation and migrations; backup reminder; Clear all data
    - Service worker, `storage.persist()`, empty states, accessibility pass, Lighthouse ≥ 95
-   - Deploy to Cloudflare Pages at tagy.mhirsd.com with SPA fallback
+   - Deploy to GitHub Pages at irxd.github.io/tagy with SPA fallback
    - Exit: export on Chrome, import on Safari iOS, data matches
 
 Progress against these phases is logged in [progress.md](progress.md).
@@ -318,7 +318,7 @@ The money and status logic carries the most risk, so it gets exhaustive unit tes
 
 **Deployment**
 
-- Static build to Cloudflare Pages, deployed from the Git repo on every push to main (preview URLs per branch), served at tagy.mhirsd.com as a Pages custom domain (CNAME on mhirsd.com), SPA fallback to `index.html`, immutable caching for hashed assets.
+- Static build to GitHub Pages, deployed by GitHub Actions on every push to main, served at irxd.github.io/tagy, SPA fallback through `404.html`.
 - Service worker update prompt: "A new version is ready — reload", never a silent reload mid-edit.
 
 ## Decisions
@@ -340,4 +340,4 @@ All 14 were agreed on 17 Oct 2026; the first six are places where the designs sh
 | 11 | Import a backup: replace everything, or merge? | Replace only in v1, with a summary and an export-first prompt. |
 | 12 | Can the user edit an invoice number by hand, and what if it collides? | Editable; block save on a duplicate number with an inline error. |
 | 13 | Currencies without 2 decimals (JPY, KRW). | Use the currency's `Intl` minor-unit digits for rounding and display. |
-| 14 | Product name, domain, dark mode. | Name: Tagy. Domain: tagy.mhirsd.com on Cloudflare Pages. Light mode only in v1. |
+| 14 | Product name, domain, dark mode. | Name: Tagy. Domain: irxd.github.io/tagy on GitHub Pages. Light mode only in v1. |

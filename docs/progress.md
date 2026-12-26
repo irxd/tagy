@@ -37,7 +37,7 @@ What was built in each phase, and where it differs from `build-plan.md`. Newest 
 - Offline: service worker precaches the app, fonts and PDF engine; installable manifest; updates prompt instead of reloading; persistent storage requested after the first invoice.
 - Performance: every screen except Overview loads on demand; the backup module and first-visit screen too. Start chunk ~180 KB gzipped.
 - Accessibility: axe checks (WCAG 2.2 AA) on every screen, desktop and mobile, with no serious issues.
-- Deploy prep: Cloudflare Pages `_headers` (caching, strict CSP, security headers), setup steps in `docs/deploy.md`. A test runs the app under the CSP.
+- Deploy prep: `_headers` (caching, strict CSP, security headers), setup steps in `docs/deploy.md`. A test runs the app under the CSP.
 
 **Lighthouse** (production build, local)
 
@@ -54,11 +54,11 @@ The plan's target was ≥ 95. Desktop meets it. Mobile performance (simulated sl
 
 - Design colours changed for contrast: coloured text uses new darker `*-ink` tones (danger, success, warning; accent-ink for links and "Sent"); `tile-muted` went from #6b7079 to #60656e. Dots, icons and fills keep the design's bright tones. Invoice templates keep their design colours.
 - The CSP needs `wasm-unsafe-eval` (React-PDF's layout engine is WebAssembly) and `style-src 'unsafe-inline'` (inline styles in templates).
-- SPA routes rely on Cloudflare Pages' built-in fallback (no `404.html`), so no `_redirects` file.
+- SPA routes rely on the `404.html` copy of `index.html` that the build makes for GitHub Pages.
 
 **Still to do (needs you)**
 
-- Connect the GitHub repo in Cloudflare Pages and add the `tagy.mhirsd.com` custom domain — steps in `docs/deploy.md`.
+- Deploy to GitHub Pages — steps in `docs/deploy.md`.
 
 ## Phase 5 — Overview (done)
 

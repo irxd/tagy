@@ -1,18 +1,9 @@
-# Deploying to Cloudflare Pages
+# Deploying to GitHub Pages
 
-Tagy is a static site, so any static host works. This is the setup for the live site at `tagy.mhirsd.com`.
+The live site is <https://irxd.github.io/tagy/>. Every push to `main` builds and deploys it through `.github/workflows/deploy.yml` (repository **Settings → Pages → Source: GitHub Actions**).
 
-1. In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**, pick the `tagy` repository.
-2. Build settings:
-   - Framework preset: **None**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = `22`
-3. Deploy. Every push to `main` deploys to production; other branches get preview URLs.
-4. **Custom domains → Set up a custom domain →** `tagy.mhirsd.com`. If `mhirsd.com` is on Cloudflare DNS, the CNAME is added for you; otherwise add a `CNAME` record `tagy → <project>.pages.dev` at your DNS provider.
-
-Nothing else is needed:
-
-- **SPA routes** (`/invoices/…`, `/settings`) work because the build has no `404.html`, so Pages serves `index.html` for unknown paths.
-- **`public/_headers`** sets long-term caching for hashed assets, no-cache for `index.html` and `sw.js`, and a strict Content-Security-Policy (no third-party requests; `wasm-unsafe-eval` is there because the PDF engine uses WebAssembly). `e2e/csp.spec.ts` runs the app under this policy.
+- **Base path**: the workflow builds with `TAGY_BASE=/tagy/`. Without that variable the app builds for the root of a domain, so any other static host works too.
+- **App routes** (`/invoices/…`, `/settings`) work because the build copies `index.html` to `404.html`, which Pages serves for unknown paths.
+- **Content-Security-Policy**: Pages can't send custom headers, so the build puts the policy from `public/_headers` in a `<meta>` tag. Hosts that read `_headers` also get the caching and security headers. `e2e/csp.spec.ts` runs the app under this policy.
 - **Updates**: the service worker shows "A new version of Tagy is ready — Reload" instead of reloading on its own.
+- **Data**: invoices are stored in the browser per web address. When the address changes, export a backup on the old one and import it on the new one.

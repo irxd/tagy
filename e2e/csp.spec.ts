@@ -4,7 +4,7 @@ import { designClients, designInvoice, designSettings, seed } from './support/se
 
 /*
  * The production build under the Content-Security-Policy from
- * public/_headers (which Cloudflare Pages applies; vite preview doesn't, so
+ * public/_headers (hosts that support it apply it; vite preview doesn't, so
  * the test adds it). Fails if PDF, print, preview or the logo trip the CSP.
  */
 
